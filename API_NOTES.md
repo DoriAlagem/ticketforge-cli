@@ -108,6 +108,7 @@ Cursor-based pagination: pass `nextCursor` back as `?cursor=` to get the next pa
 ```
 
 Ticket values are stored under `customFields` keyed by the field's `name`.
+Custom fields appear to be per user: a newly registered user starts with none.
 
 ## Errors
 
@@ -120,7 +121,18 @@ Ticket values are stored under `customFields` keyed by the field's `name`.
 ```
 
 - A non-existent ticket returns **400** (not 404) with `err: "not_found"`, so the client relies on `err`, not only the status code.
-- Seen codes: `not_found`, `invalid_input`.
+- Seen codes: `not_found`, `invalid_input`, `forbidden`, `unauthorized`.
+
+## Access control
+
+Access is scoped per user, verified with two demo accounts:
+
+- `GET /workitems/mine` only ever returns the authenticated user's tickets.
+  `?all=true` is ignored (same list returned), and no `/workitems` or `/workitems/all`
+  route exists (both return the app's 404 page, not a JSON API response).
+- `GET /workitem/{ref}` is owner-scoped: fetching another user's ticket returns
+  `403 {"err": "forbidden", "message": "you can only view your own workitems"}`,
+  even though refs are global and guessable. No IDOR.
 
 ## Rate limiting
 
