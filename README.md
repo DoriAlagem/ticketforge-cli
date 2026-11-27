@@ -14,7 +14,7 @@ network traffic. See **[API_NOTES.md](API_NOTES.md)** for the full findings.
 ## Installation
 
 ```bash
-git clone https://github.com/DoriAlagem/ticketforge-api.git && cd ticketforge-api
+git clone https://github.com/DoriAlagem/ticketforge-cli.git && cd ticketforge-cli
 python3 -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
