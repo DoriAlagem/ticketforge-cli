@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ticketforge.json
+.idea/
+.vscode/
+.DS_Store
