@@ -108,7 +108,7 @@ Unit tests cover the API client (auth, pagination, payloads, error parsing, rate
 ## Assumptions & limitations
 
 - **Existing dependencies can't be displayed**: the API doesn't return `dependsOn`. Changing dependencies in an update replaces them entirely.
-- "List" shows the logged-in user's tickets (`/workitems/mine`) – no endpoint for all users' tickets was found.
+- "List" shows the logged-in user's tickets (`/workitems/mine`) – no endpoint for all users' tickets was found. Access is scoped per user (see the Access control section in [API_NOTES.md](API_NOTES.md)): fetching another user's ticket returns `403 forbidden`.
 - Custom fields appear to be per user: a newly registered user starts with no custom fields.
 - Credentials are stored in plain text in `~/.ticketforge.json` (file permissions set to owner-only). A production version would use the OS keychain.
 - Custom fields are assumed to be text (the only `type` observed).
@@ -126,4 +126,5 @@ Unit tests cover the API client (auth, pagination, payloads, error parsing, rate
 I used Claude (Anthropic) as an assistant throughout this assignment:
 
 - **API discovery:** I inspected the web app myself with Chrome DevTools and verified the endpoints with `curl`. Claude helped me interpret the captured requests and suggested experiments to run (e.g. testing a partial `PUT`, the pagination cursor parameter, and an empty `dependsOn`).
+- **Access-control check:** I decided to probe how the API scopes data across users, using two demo accounts I created. Claude suggested the specific requests to try (a cross-user single-ticket fetch, `/workitems` and `/workitems/all`, and `?all=true`) and helped interpret the results. The findings are in the Access control section of API_NOTES.md.
 - **Code:** Claude wrote the initial version of the code, tests and documentation based on my findings. I went through the code with Claude to understand it, ran it against the real TicketForge API, and made changes (hiding the password input, matching the page size to the server's cap of 5).
