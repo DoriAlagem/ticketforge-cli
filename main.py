@@ -10,7 +10,7 @@ import display
 from api_client import STAGES, APIError, TicketForgeClient
 from config import DEFAULT_BASE_URL, load_config, save_config
 
-PAGE_SIZE = 10
+PAGE_SIZE = 5
 REF_PATTERN = re.compile(r"^TF-\d+$")
 
 
